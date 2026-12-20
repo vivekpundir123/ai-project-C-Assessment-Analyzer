@@ -24,6 +24,7 @@ app.use(
       ) {
         return cb(null, true);
       }
+      console.warn(`CORS blocked origin: ${origin} | allowed: ${allowedOrigins.join(", ") || "(none)"}`);
       return cb(null, false);
     },
   })
