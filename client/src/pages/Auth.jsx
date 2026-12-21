@@ -32,18 +32,9 @@ export default function Auth() {
   };
 
   return (
-    <div
-      style={{
-        maxWidth: 380,
-        margin: "60px auto",
-        background: "#fff",
-        padding: 24,
-        borderRadius: 8,
-        boxShadow: "0 1px 6px rgba(0,0,0,.15)",
-      }}
-    >
-      <h2>{isLogin ? "Faculty Login" : "Faculty Registration"}</h2>
-      <form onSubmit={submit} style={{ display: "grid", gap: 12 }}>
+    <div className="card auth-card">
+      <h2 className="auth-title">{isLogin ? "Faculty Login" : "Faculty Registration"}</h2>
+      <form onSubmit={submit} className="form-grid">
         {!isLogin && (
           <input name="name" placeholder="Full name" value={form.name} onChange={change} required />
         )}
@@ -67,7 +58,7 @@ export default function Auth() {
           {loading ? "Please wait..." : isLogin ? "Login" : "Register"}
         </button>
       </form>
-      {error && <p style={{ color: "#c62828" }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
       <p>
         {isLogin ? "Need a new account? " : "Already have an account? "}
         <a

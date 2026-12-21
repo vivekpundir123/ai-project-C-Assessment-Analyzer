@@ -49,19 +49,9 @@ export default function Upload() {
   };
 
   return (
-    <form
-      onSubmit={submit}
-      style={{
-        background: "#fff",
-        padding: 20,
-        borderRadius: 8,
-        boxShadow: "0 1px 6px rgba(0,0,0,.15)",
-        display: "grid",
-        gap: 14,
-      }}
-    >
-      <h2 style={{ margin: 0 }}>New Assessment Analysis</h2>
-      <p style={{ margin: 0, color: "#555" }}>
+    <form onSubmit={submit} className="card form-grid">
+      <h2 className="no-margin">New Assessment Analysis</h2>
+      <p className="no-margin muted">
         Upload an Excel (.xlsx) or CSV file. Row 1 of the first sheet must contain the headers:{" "}
         <code>Roll No, Name, Written, DryRun, Programming</code>
       </p>
@@ -79,19 +69,20 @@ export default function Upload() {
       />
 
       <div>
-        <b>Max marks: </b>
-        {Object.keys(max).map((s) => (
-          <label key={s} style={{ marginRight: 12 }}>
-            {s}{" "}
-            <input
-              type="number"
-              min="1"
-              value={max[s]}
-              style={{ width: 55 }}
-              onChange={(e) => setMax({ ...max, [s]: e.target.value })}
-            />
-          </label>
-        ))}
+        <b>Max marks:</b>
+        <div className="marks-row">
+          {Object.keys(max).map((s) => (
+            <label key={s} className="marks-item">
+              <span>{s}</span>
+              <input
+                type="number"
+                min="1"
+                value={max[s]}
+                onChange={(e) => setMax({ ...max, [s]: e.target.value })}
+              />
+            </label>
+          ))}
+        </div>
       </div>
 
       <input type="file" accept=".xlsx,.csv" onChange={onFileChange} />
@@ -99,7 +90,7 @@ export default function Upload() {
       <button type="submit" disabled={loading}>
         {loading ? "Analyzing..." : "Analyze and Save"}
       </button>
-      {error && <p style={{ color: "#c62828", margin: 0 }}>{error}</p>}
+      {error && <p className="error no-margin">{error}</p>}
     </form>
   );
 }
