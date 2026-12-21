@@ -7,23 +7,26 @@ export default function ReportView({ data }) {
     <>
       <h2>Class Analysis</h2>
       {data.classAverages.map((c) => (
-        <div key={c.section} style={{ marginBottom: 10 }}>
+        <div key={c.section} className="bar-item">
           <div>
             {c.section}: <b>{c.avg}%</b> (weak students: {c.weakCount})
           </div>
-          <div style={{ background: "#ddd", height: 14, borderRadius: 7 }}>
-            <div style={{ width: `${c.avg}%`, height: "100%", background: barColor(c.avg), borderRadius: 7 }} />
+          <div className="bar-track">
+            <div
+              className="bar-fill"
+              style={{ width: `${c.avg}%`, background: barColor(c.avg) }}
+            />
           </div>
         </div>
       ))}
-      <p style={{ background: "#fff3e0", padding: 10, borderRadius: 6 }}>
+      <p className="priority-box">
         Re-teach priority: <b>{data.weakestSection.section}</b> (class avg {data.weakestSection.avg}%)
       </p>
 
       <h2>Student Report</h2>
-      <div style={{ overflowX: "auto" }}>
-        <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%", background: "#fff" }}>
-          <thead style={{ background: "#eee" }}>
+      <div className="table-wrap">
+        <table className="report-table">
+          <thead>
             <tr>
               <th>Roll No</th>
               <th>Name</th>
@@ -35,20 +38,26 @@ export default function ReportView({ data }) {
           <tbody>
             {data.students.map((st, i) => (
               <tr key={st.roll ?? i}>
-                <td>{st.roll ?? "-"}</td>
-                <td>{st.name}</td>
+                <td data-label="Roll No">{st.roll ?? "-"}</td>
+                <td data-label="Name">{st.name}</td>
                 {SECTIONS.map((s) => (
-                  <td key={s} style={{ color: st.marks[s].pct < 50 ? "#c62828" : "inherit" }}>
+                  <td
+                    key={s}
+                    data-label={s}
+                    className={st.marks[s].pct < 50 ? "low" : ""}
+                  >
                     {st.marks[s].score}/{st.marks[s].max}
                   </td>
                 ))}
-                <td>{st.total}/{st.maxTotal} ({st.percent}%)</td>
-                <td>
+                <td data-label="Total">
+                  {st.total}/{st.maxTotal} ({st.percent}%)
+                </td>
+                <td data-label="Weak areas and tips" className="weak-cell">
                   {st.weak.length === 0
                     ? "Good performance"
                     : st.weak.map((w) => (
-                        <div key={w.section} style={{ marginBottom: 6 }}>
-                          <b style={{ color: "#c62828" }}>{w.section} ({w.pct}%)</b>: {w.advice}
+                        <div key={w.section} className="weak-item">
+                          <b className="low">{w.section} ({w.pct}%)</b>: {w.advice}
                         </div>
                       ))}
                 </td>

@@ -60,3 +60,84 @@ code { word-break: break-word; }
   .marks-item { flex-direction: column; align-items: flex-start; font-size: 14px; }
   .marks-item input { width: 100%; }
 }
+
+/* ---------- Report: class bars ---------- */
+.bar-item { margin-bottom: 10px; }
+.bar-track { background: #ddd; height: 14px; border-radius: 7px; }
+.bar-fill { height: 100%; border-radius: 7px; }
+.priority-box {
+  background: #fff3e0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ---------- Report: student table ---------- */
+.report-table {
+  background: #fff;
+  border: 1px solid #ccc;
+}
+.report-table th,
+.report-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.report-table thead { background: #eee; }
+.report-table .low { color: #c62828; }
+.weak-item { margin-bottom: 6px; }
+
+@media (max-width: 800px) {
+  .report-table,
+  .report-table tbody,
+  .report-table tr,
+  .report-table td {
+    display: block;
+    width: 100%;
+  }
+  .report-table thead { display: none; }
+
+  .report-table tr {
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .report-table td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    text-align: right;
+  }
+  .report-table td:last-child { border-bottom: none; }
+
+  .report-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Weak areas ka text lamba hota hai, isliye label upar, text neeche */
+  .report-table td.weak-cell {
+    flex-direction: column;
+    text-align: left;
+  }
+}
+/* ---------- Auth page ---------- */
+.auth-card {
+  max-width: 380px;
+  margin: 60px auto;
+  padding: 24px;
+}
+.auth-title { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .auth-card {
+    margin: 24px auto;
+    padding: 18px;
+  }
+}
