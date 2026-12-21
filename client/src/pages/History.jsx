@@ -28,20 +28,16 @@ export default function History() {
 
   return (
     <>
-      <h2>History</h2>
-      {error && <p style={{ color: "#c62828" }}>{error}</p>}
+       <h2>History</h2>
+      {error && <p className="error">{error}</p>}
       {list.length === 0 ? (
         <p>
           No assessments yet. <Link to="/">Run your first analysis</Link>
         </p>
       ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table
-            border="1"
-            cellPadding="8"
-            style={{ borderCollapse: "collapse", width: "100%", background: "#fff" }}
-          >
-            <thead style={{ background: "#eee" }}>
+        <div className="table-wrap">
+          <table className="history-table">
+            <thead>
               <tr>
                 <th>Title</th>
                 <th>Batch</th>
@@ -54,16 +50,16 @@ export default function History() {
             <tbody>
               {list.map((a) => (
                 <tr key={a._id}>
-                  <td>
+                  <td data-label="Title">
                     <Link to={`/report/${a._id}`}>{a.title}</Link>
                   </td>
-                  <td>{a.batch || "-"}</td>
-                  <td>{a.studentCount}</td>
-                  <td>
+                  <td data-label="Batch">{a.batch || "-"}</td>
+                  <td data-label="Students">{a.studentCount}</td>
+                  <td data-label="Re-teach priority">
                     {a.weakestSection?.section} ({a.weakestSection?.avg}%)
                   </td>
-                  <td>{new Date(a.createdAt).toLocaleDateString()}</td>
-                  <td>
+                  <td data-label="Date">{new Date(a.createdAt).toLocaleDateString()}</td>
+                  <td className="actions">
                     <button onClick={() => remove(a._id)}>Delete</button>
                   </td>
                 </tr>

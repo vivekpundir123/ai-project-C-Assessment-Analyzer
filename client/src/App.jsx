@@ -19,11 +19,11 @@ function Nav() {
   };
 
   return (
-    <nav style={{ display: "flex", gap: 16, alignItems: "center", padding: "12px 24px", background: "#1565c0", color: "#fff" }}>
-      <b>C Assessment Analyzer</b>
-      <Link to="/" style={{ color: "#fff" }}>New Analysis</Link>
-      <Link to="/history" style={{ color: "#fff" }}>History</Link>
-      <span style={{ marginLeft: "auto" }}>{localStorage.getItem("userName")}</span>
+    <nav className="nav">
+      <b className="nav-brand">C Assessment Analyzer</b>
+      <Link to="/">New Analysis</Link>
+      <Link to="/history">History</Link>
+      <span className="nav-user">{localStorage.getItem("userName")}</span>
       <button onClick={logout}>Logout</button>
     </nav>
   );
@@ -33,7 +33,7 @@ export default function App() {
   return (
     <>
       <Nav />
-      <div style={{ maxWidth: 950, margin: "24px auto", padding: "0 16px" }}>
+      <div className="page">
         <Routes>
           <Route path="/login" element={<Auth />} />
           <Route path="/" element={<Protected><Upload /></Protected>} />
