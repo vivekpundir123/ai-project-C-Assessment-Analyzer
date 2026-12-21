@@ -141,3 +141,59 @@ code { word-break: break-word; }
     padding: 18px;
   }
 }
+
+/* ---------- History table ---------- */
+.history-table {
+  background: #fff;
+  border: 1px solid #ccc;
+}
+.history-table th,
+.history-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+.history-table thead { background: #eee; }
+.history-table .actions button { width: auto; }
+
+@media (max-width: 700px) {
+  .history-table,
+  .history-table tbody,
+  .history-table tr,
+  .history-table td {
+    display: block;
+    width: 100%;
+  }
+  .history-table { border: none; background: transparent; }
+  .history-table thead { display: none; }
+
+  .history-table tr {
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1.5px solid #999;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .history-table td {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    text-align: right;
+  }
+  .history-table td:last-child { border-bottom: none; }
+
+  .history-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-align: left;
+    flex-shrink: 0;
+    padding-right: 12px;
+    border-right: 1px solid #ccc;
+    min-width: 110px;
+  }
+  .history-table td.actions { justify-content: flex-end; }
+  .history-table td.actions::before { content: none; }
+}
