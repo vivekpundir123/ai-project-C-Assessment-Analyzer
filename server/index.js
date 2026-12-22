@@ -1,4 +1,9 @@
 require("dotenv").config();
+
+// Local test fix (commit mat karna): ISP DNS SRV lookup block karta hai
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
@@ -49,6 +54,7 @@ app.post("/api/analyze", upload.single("file"), async (req, res, next) => {
 
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/assessments", require("./routes/assessments"));
+app.use("/api/questions", require("./routes/questions"));
 
 app.use((req, res) => res.status(404).json({ error: "Route not found." }));
 
